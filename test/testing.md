@@ -74,6 +74,8 @@
    5.4. test geocarousel
 
    5.5. test spatial location and preview
+
+   5.6. set permissions
     
 </details>
 
