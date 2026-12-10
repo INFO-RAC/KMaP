@@ -53,7 +53,7 @@
 <details open>
 <summary>Dashboards and Geostories</summary>
     
- 4. create new map dashboard
+ 4. create new dashboard
    
     4.1. add maps
     
