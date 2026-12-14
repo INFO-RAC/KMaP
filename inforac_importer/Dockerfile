@@ -1,4 +1,4 @@
-FROM python:3.10.13-slim-bookworm
+FROM python:3.14.11-slim-bookworm
 ENV PYTHONUNBUFFERED 1
 
 RUN apt-get update && apt install cron vim systemd -y

@@ -30,14 +30,11 @@
 - `--geodbpwd`: GeoNode data DB user role's password. A random value is set if left empty
 - `--clientid`: Client id of Geoserver's GeoNode Oauth2 client. A random value is set if left empty
 - `--clientsecret`: Client secret of Geoserver's GeoNode Oauth2 client. A random value is set if left empty
+
+We suggest to set at least the geonode password for superuser *admin* and geoserver password. If your server already have an hostname
+
 ```bash
   python create-envfile.py --hostname kmap.test.info-rac.org --geonodepwd Geonode --geoserverpwd Geoserver
-```
-
-
-```bash
-  docker compose build
-  docker compose up -d
 ```
 
 ### Start your server using Docker
