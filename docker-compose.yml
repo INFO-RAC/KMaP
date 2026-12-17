@@ -1,4 +1,4 @@
-version: '3.9'
+#version: '3.9'
 
 # Common Django template for GeoNode and Celery services below
 x-common-django: &default-common-django
@@ -7,7 +7,7 @@ x-common-django: &default-common-django
   env_file:
     - .env
   extra_hosts:
-    - 'infomapnode.info-rac.org:193.206.192.237'
+    - 'kmap.info-rac.org:193.206.192.237'
   volumes:
     # - './src:/usr/src/infomapnode'
     - statics:/mnt/volumes/statics
@@ -35,7 +35,7 @@ services:
       start_period: 90s
       interval: 60s
       timeout: 10s
-      retries: 2
+      retries: 5
     environment:
       - IS_CELERY=False
     entrypoint: [ "/usr/src/infomapnode/entrypoint.sh" ]
@@ -181,18 +181,6 @@ services:
       - rabbitmq:/var/lib/rabbitmq
     restart: unless-stopped
 
-  # inforac importer service
-  inforac:
-    container_name: inforac4${COMPOSE_PROJECT_NAME}
-    build:
-      context: .
-      dockerfile: inforac_importer/Dockerfile
-    env_file:
-      - .env
-    entrypoint: sleep infinity
-    depends_on:
-      db:
-        condition: service_healthy
 
 volumes:
   statics:

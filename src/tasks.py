@@ -402,7 +402,7 @@ def fixtures(ctx):
 def collectstatic(ctx):
     print("************************static artifacts******************************")
     ctx.run(
-        f"django-admin.py collectstatic --noinput \
+        f"django-admin collectstatic --noinput \
 --settings={_localsettings()}",
         pty=True,
     )
@@ -438,7 +438,7 @@ def monitoringfixture(ctx):
 def updategeoip(ctx):
     print("**************************update geoip*******************************")
     if ast.literal_eval(os.environ.get("MONITORING_ENABLED", "False")):
-        ctx.run(f"django-admin.py updategeoip --settings={_localsettings()}", pty=True)
+        ctx.run(f"django-admin updategeoip --settings={_localsettings()}", pty=True)
 
 
 @task
@@ -450,7 +450,7 @@ def updateadmin(ctx):
         os.environ.get("ADMIN_EMAIL", "admin@example.org"),
     )
     ctx.run(
-        f"django-admin.py loaddata /tmp/django_admin_docker.json \
+        f"django-admin loaddata /tmp/django_admin_docker.json \
 --settings={_localsettings()}",
         pty=True,
     )
@@ -531,12 +531,14 @@ def _container_exposed_port(component, instname):
 
 
 def _update_db_connstring():
-    user = os.getenv("GEONODE_DATABASE", "geonode")
-    pwd = os.getenv("GEONODE_DATABASE_PASSWORD", "geonode")
-    dbname = os.getenv("GEONODE_DATABASE", "geonode")
-    dbhost = os.getenv("DATABASE_HOST", "db")
-    dbport = os.getenv("DATABASE_PORT", 5432)
-    connstr = f"postgis://{user}:{pwd}@{dbhost}:{dbport}/{dbname}"
+    connstr = os.getenv("DATABASE_URL", None)
+    if not connstr:
+        user = os.getenv("GEONODE_DATABASE", "geonode")
+        pwd = os.getenv("GEONODE_DATABASE_PASSWORD", "geonode")
+        dbname = os.getenv("GEONODE_DATABASE", "geonode")
+        dbhost = os.getenv("DATABASE_HOST", "db")
+        dbport = os.getenv("DATABASE_PORT", 5432)
+        connstr = f"postgis://{user}:{pwd}@{dbhost}:{dbport}/{dbname}"
     return connstr
 
 
