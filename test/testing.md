@@ -37,3 +37,35 @@
     
     3.3. add widget
     
+</details>
+
+<details open>
+<summary>Dashboards and Geostories</summary>
+    
+ 4. create new dashboard
+   
+    4.1. add maps
+    
+    4.2. add graphs (connected to maps)
+    
+    4.3. add text
+
+    4.4. set permissions
+
+5. create new geostory
+
+   5.1. embed maps
+
+   5.2. embed dashboards
+
+   5.3. embed websites/media
+
+   5.4. test geocarousel
+
+   5.5. test spatial location and preview
+
+   5.6. set permissions
+    
+</details>
+
+
