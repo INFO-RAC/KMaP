@@ -12,7 +12,7 @@
             {
               labelId: "gnhome.addResource",
               disableIf:
-                "{(state('settings') && state('settings').isMobile) || !(state('user') && state('user').perms && state('user').perms.includes('add_resource')) ? true : false}",
+                "{isMobile(state('browser')) or not canAddResource(state('user'))}",
               type: "dropdown",
               variant: "primary",
               responsive: true,
@@ -30,7 +30,7 @@
                   type: "link",
                   href: "/createlayer/",
                   disableIf:
-                    "{(state('settings') && state('settings').createLayer) ? false : true}",
+                    "{not canCreateLayer(state('settings'))}",
                 },
                 {
                   labelId: "gnhome.createMap",
@@ -169,7 +169,7 @@
           ],
           panel: true,
           pagination: true,
-          cardLayoutStyle: "card",
+          cardLayoutStyle: "grid",
           "detailsTabs": [
               {
                 "type": "tab",
@@ -184,14 +184,14 @@
                     {
                         "type": "link",
                         "labelId": "gnviewer.owner",
-                        "href": "{'/people/profile/' + context.get(state('gnResourceData'), 'owner.username')}",
+                        "href": "{getOwnerProfileUrl(state('gnResourceData'))}",
                         "value": "{context.getUserResourceName(context.get(state('gnResourceData'), 'owner'))}",
                         "disableIf": "{!context.get(state('gnResourceData'), 'owner.username')}"
                     },
                     {
                         "type": "date",
                         "format": "YYYY-MM-DD HH:mm",
-                        "labelId": "{'gnviewer.'+context.get(state('gnResourceData'), 'date_type')}",
+                        "labelId": "{getDynamicLabelId('gnviewer.', get(state('gnResourceData'), 'date_type'))}",
                         "value": "{context.get(state('gnResourceData'), 'date')}"
                     },
                     {
@@ -216,7 +216,7 @@
                         }
                     },
                     {
-                        "type": "{context.isDocumentExternalSource(state('gnResourceData')) ? 'link' : 'text'}",
+                        "type": "{getDocumentSourceFieldType(state('gnResourceData'))}",
                         "labelId": "gnviewer.sourceType",
                         "value": "{context.get(state('gnResourceData'), 'sourcetype', '').toLowerCase()}",
                         "href": "{context.get(state('gnResourceData'), 'href')}"
@@ -293,7 +293,7 @@
                   "type": "locations",
                   "id": "locations",
                   "labelId": "gnviewer.locations",
-                  "items": "{({extent: context.get(state('gnResourceData'), 'extent')})}"
+                  "items": "{getLocationsObject(state('gnResourceData'))}"
               },
               {
                   "type": "attribute-table",
