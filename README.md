@@ -1,4 +1,4 @@
-# UNEP KMaP Platform - TEST REPO
+# UNEP KMaP Platform
 
 ## Table of Contents
 
